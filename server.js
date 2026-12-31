@@ -6,7 +6,7 @@ const PORT = process.env.PORT || 3000, PUB = path.join(__dirname, 'public');
 const MAX_IN_ROOM = 12, MAX_ROOMS = 200, MAX_BYTES = 8192, MAX_PER_SEC = 80;
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/manifest+json', '.png': 'image/png' };
 // 여기 적힌 파일만 내보냅니다
-const FILES = Object.fromEntries(fs.readdirSync(PUB).map(f => ['/' + f, path.join(PUB, f)]));
+const FILES = Object.fromEntries(['index.html', 'online.js', 'sw.js', 'manifest.json', 'icon-192.png', 'icon-512.png'].map(f => ['/' + f, path.join(__dirname, f)]));
 FILES['/'] = FILES['/index.html'];
 
 const server = http.createServer((req, res) => {
